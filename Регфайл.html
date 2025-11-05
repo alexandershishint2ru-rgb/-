@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Проверка прибора учёта</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 250px;
+      margin: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Проверка готовности прибора учёта</h1>
+  <p>Введите номер БС (например: AB123456)</p>
+  
+  <input type="text" id="bsInput" placeholder="Номер БС" maxlength="8" />
+  <br />
+  <button onclick="checkStatus()">Проверить</button>
+
+  <div id="result"></div>
+
+  <script>
+    // 🔁 ЗАМЕНИ ЭТИ ДАННЫЕ НА СВОИ (из Excel)
+    const database = {
+      "AB123456": "ок",
+      "CD789012": "нок",
+      "XX000001": "ок",
+      "XX999999": "нок"
+      // Добавь сюда все строки из своей таблицы
+    };
+
+    function checkStatus() {
+      const input = document.getElementById("bsInput").value.trim().toUpperCase();
+      const resultEl = document.getElementById("result");
+
+      if (!input) {
+        resultEl.innerHTML = "⚠️ Пожалуйста, введите номер БС";
+        resultEl.style.color = "orange";
+        return;
+      }
+
+      if (database[input] === "ок") {
+        resultEl.innerHTML = "✅ Прибор учёта готов";
+        resultEl.style.color = "green";
+      } else if (database[input] === "нок") {
+        resultEl.innerHTML = "❌ Прибор учёта не готов";
+        resultEl.style.color = "red";
+      } else {
+        resultEl.innerHTML = "⚠️ Номер БС не найден";
+        resultEl.style.color = "orange";
+      }
+    }
+
+    // Поддержка нажатия Enter
+    document.getElementById("bsInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkStatus();
+    });
+  </script>
+
+</body>
+</html>
